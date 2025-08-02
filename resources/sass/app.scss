@@ -1,0 +1,347 @@
+// ======================================
+// 1. Variabel Warna KrekahSmart
+// ======================================
+$primary-bg-color: #C4E6E8;         // Dasar/Latar Belakang Umum/Kartu
+$sidebar-header-color: #49AC9A;     // Latar Belakang Sidebar/Header Kartu/Header Tabel
+$accent-primary: #96DB4F;           // Aksen/Tombol Primer
+$accent-secondary: #24AB80;         // Aksen/Tombol Sekunder
+
+// ======================================
+// 2. Override Variabel Bootstrap (Opsional)
+// ======================================
+// Anda bisa mengoverride variabel Bootstrap di sini jika ingin mengubah
+// warna default Bootstrap seperti $blue, $green, dll.
+// Misalnya:
+// $primary: $accent-primary;
+// $success: $accent-secondary;
+
+// ======================================
+// 3. Import Bootstrap
+// ======================================
+// Pastikan ini adalah import pertama setelah variabel Anda
+@import "bootstrap/scss/bootstrap.scss";
+
+// ======================================
+// 4. Gaya Kustom KrekahSmart
+// ======================================
+
+// --- Umum ---
+body {
+    background-color: $primary-bg-color;
+    font-family: 'figtree', sans-serif; // Menggunakan font yang diimpor di Blade
+}
+
+// --- Welcome Page (halaman utama /) ---
+.welcome-container {
+    background-color: $primary-bg-color;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.welcome-card {
+    background-color: white;
+    border-radius: 0.75rem; /* Sudut membulat */
+    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15); /* Bayangan halus */
+    padding: 2rem;
+    text-align: center;
+}
+.welcome-card h1,
+.welcome-card p {
+    color: black !important; // Pastikan teks hitam
+}
+
+// Tombol di Welcome Page (jika menggunakan kelas Bootstrap default)
+.welcome-card .btn-dark {
+    background-color: #212529; // Warna gelap yang sesuai
+    border-color: #212529;
+    color: white;
+    &:hover {
+        background-color: darken(#212529, 10%);
+        border-color: darken(#212529, 10%);
+    }
+}
+.welcome-card .btn-secondary {
+    background-color: $accent-secondary; // Menggunakan accent-secondary
+    border-color: $accent-secondary;
+    color: white;
+    &:hover {
+        background-color: darken($accent-secondary, 10%);
+        border-color: darken($accent-secondary, 10%);
+    }
+}
+
+
+// --- Komponen Umum (Cards, Tables, Buttons) ---
+.card {
+    background-color: white;
+    border-radius: 0.75rem;
+    box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+    border: none; // Hapus border default Bootstrap card
+}
+
+.card-header {
+    background-color: $sidebar-header-color;
+    color: white; // Warna teks header kartu
+    border-bottom: 1px solid rgba(0, 0, 0, 0.125); // Border bawah header
+    border-top-left-radius: 0.75rem; // Jaga sudut membulat di header
+    border-top-right-radius: 0.75rem;
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+}
+
+.table thead {
+    background-color: $sidebar-header-color;
+    color: white; // Warna teks header tabel
+}
+.table thead th {
+    border-bottom: none; // Hapus border bawah di th
+    color: #000000; // Agar warna teks dari thead terwarisi
+}
+.table tbody tr {
+    background-color: white; // Latar belakang baris tabel putih
+}
+
+// Tombol Kustom
+.btn-custom-primary {
+    background-color: $accent-primary;
+    color: white;
+    border-color: $accent-primary;
+    &:hover {
+        background-color: darken($accent-primary, 10%);
+        border-color: darken($accent-primary, 10%);
+    }
+}
+
+.btn-custom-secondary {
+    background-color: $accent-secondary;
+    color: white;
+    border-color: $accent-secondary;
+    &:hover {
+        background-color: darken($accent-secondary, 10%);
+        border-color: darken($accent-secondary, 10%);
+    }
+}
+
+// Paginasi Kustom
+.pagination {
+    .page-item {
+        .page-link {
+            /* Sembunyikan teks "Previous" dan "Next" */
+            .sr-only {
+                display: none;
+            }
+        }
+        /* Sembunyikan tombol panah Prev/Next itu sendiri */
+        &:first-child .page-link,
+        &:last-child .page-link {
+            visibility: hidden;
+            width: 0;
+            padding: 0;
+            margin: 0;
+            border: none;
+        }
+    }
+}
+
+// --- Layout Utama (app.blade.php) ---
+.bg-sidebar-header-color {
+    background-color: $sidebar-header-color !important; // !important untuk override Bootstrap
+}
+
+.bg-accent-primary {
+    background-color: $accent-primary !important;
+}
+
+.sidebar {
+    background-color: $sidebar-header-color;
+    width: 280px; // Lebar sidebar
+    min-height: calc(100vh - 56px); // Tinggi sidebar (kurangi tinggi navbar default)
+    position: sticky;
+    top: 0;
+    left: 0;
+    overflow-y: auto; // Aktifkan scroll jika konten melebihi tinggi
+    padding-top: 1rem;
+    padding-bottom: 1rem; // Sedikit padding bawah
+}
+
+// Styling untuk offcanvas di mobile
+.offcanvas.offcanvas-start {
+    background-color: $sidebar-header-color !important;
+    color: white;
+}
+.offcanvas-header .btn-close {
+    filter: invert(1) grayscale(100%) brightness(200%); // Membuat ikon close putih
+}
+.offcanvas-title {
+    color: white;
+}
+
+// Sidebar Menu Items
+.sidebar .btn-toggle {
+    padding: 0.5rem 1rem;
+    width: 100%;
+    text-align: left;
+    color: white;
+    transition: background-color 0.2s ease-in-out;
+    border-radius: 0.3rem; // Sudut membulat
+    &:hover {
+        background-color: rgba(255, 255, 255, 0.15);
+    }
+}
+.sidebar .btn-toggle[aria-expanded="true"] {
+    background-color: rgba(255, 255, 255, 0.2); // Warna saat aktif
+}
+
+.sidebar .btn-toggle-nav .link-light {
+    padding: 0.5rem 1.5rem; // Padding lebih dalam untuk sub-item
+    width: 100%;
+    display: flex;
+    align-items: center;
+    color: white;
+    transition: background-color 0.2s ease-in-out;
+    border-radius: 0.3rem; // Sudut membulat
+    &:hover {
+        background-color: rgba(255, 255, 255, 0.1);
+    }
+}
+
+.sidebar i.bi { // Styling untuk ikon Bootstrap di sidebar
+    font-size: 1.1rem;
+}
+
+.content-area {
+    background-color: $primary-bg-color;
+    flex-grow: 1; // Memastikan area konten mengisi sisa ruang
+}
+
+// --- Kustomisasi Form (Login/Register) ---
+// Ini untuk mengatasi perataan ikon mata di input password
+// Digunakan dengan struktur input-group Bootstrap
+.input-group {
+    .btn-outline-secondary {
+        background-color: transparent; // Hapus background default
+        border-color: #ced4da; // Warna border default Bootstrap input
+        color: #6c757d; // Warna ikon
+        &:hover {
+            background-color: rgba(0, 0, 0, 0.05); // Efek hover ringan
+            border-color: #ced4da;
+        }
+        &:focus {
+            box-shadow: 0 0 0 0.25rem rgba($accent-primary, 0.25); // Fokus shadow sesuai tema
+            border-color: $accent-primary;
+        }
+    }
+    .form-control.is-invalid + .btn-outline-secondary {
+        border-color: var(--bs-form-invalid-border-color); // Border merah saat invalid
+    }
+}
+
+.text-danger {
+    color: #dc3545 !important; // Memastikan warna merah error
+    font-size: 0.875em; // Ukuran font error message
+}
+
+
+// ======================================
+// Responsivitas Tabel
+// ======================================
+@media (max-width: 767.98px) { // Untuk perangkat di bawah ukuran md (tablet potrait ke bawah)
+    .table-responsive {
+        overflow-x: auto; // Pastikan ini aktifkan scroll horizontal jika kontennya overflow
+        -webkit-overflow-scrolling: touch; // Untuk iOS smooth scrolling
+    }
+
+    .table-responsive table {
+        font-size: 0.75rem; // Sedikit lebih kecil dari 0.8rem
+        min-width: 600px; // Beri tabel lebar minimum agar tidak terlalu sempit
+    }
+
+    .table-responsive th,
+    .table-responsive td {
+        white-space: nowrap; // Pastikan teks dalam sel tidak wrap
+        padding: 0.6rem; // Sedikit lebih banyak padding dari 0.5rem
+    }
+
+    /* Batasi lebar kolom NIK dan Nama jika diperlukan */
+    .table-responsive td:nth-child(1) { /* NIK */
+        max-width: 100px; // Batasi lebar kolom NIK (misal 100px)
+        overflow: hidden;
+        text-overflow: ellipsis; // Tambahkan ellipsis
+        word-break: break-all; // Memecah kata jika terlalu panjang
+    }
+    .table-responsive td:nth-child(2) { /* Nama */
+        max-width: 120px; // Batasi lebar kolom Nama
+        overflow: hidden;
+        text-overflow: ellipsis;
+        word-break: break-all;
+    }
+
+    .table-responsive td:nth-child(4) { /* Tanggal Lahir */
+        min-width: 80px; // Pastikan cukup lebar untuk tanggal
+    }
+
+
+    .table-responsive td:last-child { /* Kolom Aksi */
+        min-width: 100px; // Beri ruang cukup untuk tombol aksi
+        // display: flex; // Hapus ini jika ingin tombol berjejer horizontal
+        // flex-direction: column; // Hapus ini
+        // gap: 5px; // Hapus ini
+        .btn {
+            // width: 100%; // Hapus ini
+            font-size: 0.7rem; // Perkecil font tombol aksi
+            padding: 0.25rem 0.5rem; // Kurangi padding tombol
+        }
+    }
+}
+
+// ======================================
+// Paginasi Kustom
+// ======================================
+.pagination {
+  display: flex;
+  justify-content: center;
+  gap: 0.25rem;
+
+  .page-item {
+    .page-link {
+      color: #333;
+      padding: 0.4rem 0.75rem;
+      border-radius: 0.25rem;
+      border: 1px solid #ddd;
+      transition: all 0.2s ease;
+
+      &:hover {
+        background-color: #f0f0f0;
+        border-color: #ccc;
+      }
+
+      // Sembunyikan panah SVG jika ada
+      svg {
+        display: none;
+      }
+
+      // Sembunyikan ikon font (jika pakai Bootstrap Icons / Font Awesome)
+      i {
+        display: none;
+      }
+    }
+
+    // Sembunyikan tombol Previous dan Next
+    &:first-child .page-link,
+    &:last-child .page-link {
+      visibility: hidden;
+      width: 0;
+      padding: 0;
+      margin: 0;
+      border: none;
+      overflow: hidden;
+    }
+
+    &.active .page-link {
+      background-color: #007bff;
+      color: white;
+      border-color: #007bff;
+    }
+  }
+}
